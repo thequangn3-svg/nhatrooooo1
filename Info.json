@@ -1,0 +1,21 @@
+{
+"Name":"Tongfu Inn (Đồng Phúc Khách Sạn)",
+"DisplayName":"Tongfu Inn【Có thể chiêu mộ Luân hồi giả Yêu tộc】",
+"GameVersion":0.9909,
+"Version":2.1,
+"Desc":"[Tác giả]\r\n    tefeink\r\n[Giới thiệu]\r\nTongfu Inn mở cửa vào ngày thứ bảy.\nĐịa điểm mở khóa: Tongfu Inn\nNgười chơi có thể đến khách sạn để mời Luân hồi giả.\nCác chức năng hiện tại của khách sạn:\n- Mời Luân hồi giả của hệ thống công pháp Thái Cổ.\n- Đồng thời có thể mời Luân hồi giả ngẫu nhiên.\nV1.5 Cập nhật:\nCó thể hỏi thăm bí văn trong khách sạn, có cơ hội hỏi thăm được bí văn.\n\nV1.6 Cập nhật:\nSau 300 ngày, khi hỏi thăm bí văn tại khách sạn, có 10% cơ hội hỏi thăm được bí văn Cổ Tu.\n\nV1.7 Cập nhật:\nSửa lỗi đặc tính Luân hồi giả Thái Cổ bị mất.\n\nV1.8 Cập nhật:\nHiện tại khách sạn có thể chiêu mộ Luân hồi giả của Vạn Giới Thiên Cung.\nTất cả Luân hồi giả đã đăng ký của Vạn Giới Thiên Cung đều sẽ xuất hiện trong khách sạn.\nCó thể đến khách sạn, chọn tùy chọn 【Luân hồi giả Mod】 để chiêu mộ.\nMỗi Luân hồi giả chỉ có thể chiêu mộ một lần.\n\nV2.0 Cập nhật:\nKhách sạn cập nhật chiêu mộ Luân hồi giả Yêu tộc.",
+"Author":"TEFEINK",
+"UIPackage":null,
+"ID":"1820526118",
+"Flag":2572129,
+"Tags":["Reincarnation",
+"Building",
+"Beautify",
+"Function",
+"Usability",
+"ExcludeRealmsHeaven"],
+"IncreasedDesc":"V2.1 Cập nhật:\nKhách sạn sửa lỗi chỉ có thể chiêu mộ Luân hồi giả Yêu tộc mà không thể chiêu mộ Luân hồi giả Nhân tộc, hiện tại có thể yên tâm sử dụng khách sạn.",
+"IsInsideCreat":false,
+"Previews":[],
+"ParentModInfo":null
+}

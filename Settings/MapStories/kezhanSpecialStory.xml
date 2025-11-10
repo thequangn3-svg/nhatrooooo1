@@ -1,0 +1,282 @@
+<Stories><List>	
+<Story Name="Secrets_KZ"  Parent="BaseFillingStory">
+		<DisplayName>**Đồng Phúc Khách Trạm**</DisplayName>
+		<Desc>Đồng Tương Ngọc niềm nở đón tiếp **[NAME]** đến quán trọ, đồng thời pha một ấm trà Ô Long thượng hạng cho **[NAME]** uống.</Desc>
+		<Selections>
+			<li>
+				<Display>Vào Khách Trạm</Display> 
+				<OKResult><![CDATA[
+				world:PlayBGM("Spr/YMT.ogg",false);
+				me:TriggerStory("Secrets_KZ1");
+				// Phát nhạc nền và kích hoạt cốt truyện "Secrets_KZ1"
+				]]></OKResult>
+			</li>
+			<li>
+				<Display>Rời Khách Trạm</Display>
+				<OKResult><![CDATA[	
+				me:AddMsg("[NAME] nghĩ đi nghĩ lại, quyết định vẫn là không mạo hiểm, quay lưng bỏ đi.");
+				// Thêm tin nhắn: [NAME] nghĩ đi nghĩ lại, quyết định vẫn là không mạo hiểm, quay lưng bỏ đi.
+				]]>
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+
+<Story Name="Secrets_KZ1"  Parent="BaseFillingStory">
+		<DisplayName>**Đồng Phúc Khách Trạm**</DisplayName>
+		<Desc>Đồng Tương Ngọc niềm nở đón tiếp **[NAME]** đến quán trọ, đồng thời pha một ấm trà Ô Long thượng hạng cho **[NAME]** uống.</Desc>
+		<Selections>
+			<li>
+				<Display>Luân Hồi Giả Thái Cổ</Display> 
+				<Tip>Series Thái Cổ Hồng Mông Quyết</Tip>
+				<OKResult><![CDATA[
+				me:TriggerStory("Secrets_KZ2");
+				]]></OKResult>
+			</li>
+			<li>
+				<Display>Luân Hồi Giả Ngẫu Nhiên</Display> 
+				<Tip>Series Luân Hồi Giả Chính Thức</Tip>
+				<OKResult><![CDATA[
+				me:TriggerStory("Secrets_KZ3");
+				]]></OKResult>
+			</li>
+			<li>
+				<Display>Luân Hồi Giả Mod</Display> 
+				<Tip>Series Vạn Tượng Thiên Cung</Tip>
+				<OKResult><![CDATA[
+				me:TriggerStory("Secrets_KZ4");
+				]]></OKResult>
+			</li>
+			<li>
+				<Display>Luân Hồi Giả Ngẫu Nhiên</Display> 
+				<Tip>Series Vạn Tượng Thiên Cung</Tip>
+				<OKResult><![CDATA[
+				me:TriggerStory("Secrets_KZ5");
+				]]></OKResult>
+			</li>
+			<li>
+				<Display>Hỏi Thăm Bí Văn</Display> 
+				<OKResult><![CDATA[
+				me:TriggerStory("Secrets_KZ6");
+				]]></OKResult>
+			</li>
+			<li>
+				<Display>Rời Khách Trạm</Display>
+				<OKResult><![CDATA[
+				me:AddMsg("[NAME] nghĩ đi nghĩ lại, quyết định vẫn là không mạo hiểm, quay lưng bỏ đi.");
+				// Thêm tin nhắn: [NAME] nghĩ đi nghĩ lại, quyết định vẫn là không mạo hiểm, quay lưng bỏ đi.
+				]]>
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+
+
+
+
+<Story Name="Secrets_KZ2"  Parent="BaseFillingStory">
+		<DisplayName>**Dị Tượng Kỳ Nhân**</DisplayName>
+		<Desc>**[NAME]** ngồi trên bàn uống trà, phát hiện xung quanh có vài nhân vật **không tầm thường**.</Desc>
+		<Selections>
+			<li>
+				<Display>Mộ Dung Thất Tuyệt</Display> 
+				<Tip>Kẻ không có căn đạo</Tip>
+				<DisplayCondition><![CDATA[
+				GameMain:GetMod("KeZhan"):GetNPC(1)
+				// Điều kiện hiển thị: Mod "KeZhan" có NPC(1)
+				]]>
+				</DisplayCondition>
+				<OKResult><![CDATA[
+				GameMain:GetMod("KeZhan"):AddNPC(1)
+				local name = me.npcObj.Name
+				local npc = CS.XiaWorld.NpcRandomMechine.MakeReincarnateNpc(5288); 
+
+				CS.XiaWorld.NpcMgr.Instance:AddNpc(npc,CS.XiaWorld.World.Instance.map:RandomBronGrid(),Map,CS.XiaWorld.Fight.g_emFightCamp.Player);
+				npc.PropertyMgr:AddFeature("WuGen") // Thêm đặc tính Vô Căn Đạo
+				npc:ChangeRank(CS.XiaWorld.g_emNpcRank.Worker); // Thay đổi cấp bậc thành Công Nhân
+				me:AddMsg(""..name.." vừa nhìn qua đã ưng ý người này và nhiệt tình mời anh ta đến tham quan môn phái. Mộ Dung Thất Tuyệt không cưỡng lại được lời mời nhiệt tình của "..name..", cuối cùng đồng ý cùng anh ta đến tham quan môn phái (**nhà tù**).")
+				// Thêm tin nhắn: [NAME] vừa nhìn qua đã ưng ý người này và nhiệt tình mời... Mộ Dung Thất Tuyệt... cuối cùng đồng ý... tham quan môn phái (nhà tù).
+				]]></OKResult>
+			</li>
+			<li>
+				<Display>Minh Bồ Đề</Display> 
+				<Tip>Kẻ trộm thiên cơ</Tip>
+				<DisplayCondition><![CDATA[
+				GameMain:GetMod("KeZhan"):GetNPC(2)
+				// Điều kiện hiển thị: Mod "KeZhan" có NPC(2)
+				]]>
+				</DisplayCondition>
+				<OKResult><![CDATA[
+				GameMain:GetMod("KeZhan"):AddNPC(2)
+				local name = me.npcObj.Name
+				local npc = CS.XiaWorld.NpcRandomMechine.MakeReincarnateNpc(5289); 
+
+				CS.XiaWorld.NpcMgr.Instance:AddNpc(npc,CS.XiaWorld.World.Instance.map:RandomBronGrid(),Map,CS.XiaWorld.Fight.g_emFightCamp.Player);
+				npc.PropertyMgr:AddFeature("DuoTian") // Thêm đặc tính Trộm Thiên
+				npc:ChangeRank(CS.XiaWorld.g_emNpcRank.Worker); // Thay đổi cấp bậc thành Công Nhân
+				me:AddMsg(""..name.." vừa nhìn qua đã ưng ý người này và nhiệt tình mời anh ta đến tham quan môn phái. Minh Bồ Đề không cưỡng lại được lời mời nhiệt tình của "..name..", cuối cùng đồng ý cùng anh ta đến tham quan môn phái (**nhà tù**).")
+				// Thêm tin nhắn: [NAME] vừa nhìn qua đã ưng ý người này và nhiệt tình mời... Minh Bồ Đề... cuối cùng đồng ý... tham quan môn phái (nhà tù).
+				]]></OKResult>
+			</li>
+			<li>
+				<Display>Mặc Thiên Cơ</Display> 
+				<Tip>Luyện Khí Sư</Tip>
+				<DisplayCondition><![CDATA[
+				GameMain:GetMod("KeZhan"):GetNPC(3)
+				// Điều kiện hiển thị: Mod "KeZhan" có NPC(3)
+				]]>
+				</DisplayCondition>
+				<OKResult><![CDATA[
+				GameMain:GetMod("KeZhan"):AddNPC(3)
+				local name = me.npcObj.Name
+				local npc = CS.XiaWorld.NpcRandomMechine.MakeReincarnateNpc(5290); 
+
+				CS.XiaWorld.NpcMgr.Instance:AddNpc(npc,CS.XiaWorld.World.Instance.map:RandomBronGrid(),Map,CS.XiaWorld.Fight.g_emFightCamp.Player);
+				npc.PropertyMgr:AddFeature("LianQi") // Thêm đặc tính Luyện Khí Sư
+				npc:ChangeRank(CS.XiaWorld.g_emNpcRank.Worker); // Thay đổi cấp bậc thành Công Nhân
+				me:AddMsg(""..name.." vừa nhìn qua đã ưng ý người này và nhiệt tình mời anh ta đến tham quan môn phái. Mặc Thiên Cơ không cưỡng lại được lời mời nhiệt tình của "..name..", cuối cùng đồng ý cùng anh ta đến tham quan môn phái (**nhà tù**).")
+				// Thêm tin nhắn: [NAME] vừa nhìn qua đã ưng ý người này và nhiệt tình mời... Mặc Thiên Cơ... cuối cùng đồng ý... tham quan môn phái (nhà tù).
+				]]></OKResult>
+			</li>
+			<li>
+				<Display>Mộ Thần Tuyết</Display> 
+				<Tip>Huyết Mạch Phượng Hoàng</Tip>
+				<DisplayCondition><![CDATA[
+				GameMain:GetMod("KeZhan"):GetNPC(4)
+				// Điều kiện hiển thị: Mod "KeZhan" có NPC(4)
+				]]>
+				</DisplayCondition>
+				<OKResult><![CDATA[
+				GameMain:GetMod("KeZhan"):AddNPC(4)
+				local name = me.npcObj.Name
+				local npc = CS.XiaWorld.NpcRandomMechine.MakeReincarnateNpc(5291); 
+
+				CS.XiaWorld.NpcMgr.Instance:AddNpc(npc,CS.XiaWorld.World.Instance.map:RandomBronGrid(),Map,CS.XiaWorld.Fight.g_emFightCamp.Player);
+				npc.PropertyMgr:AddFeature("LunHui_7") // Thêm đặc tính Luân Hồi 7
+				npc:ChangeRank(CS.XiaWorld.g_emNpcRank.Worker); // Thay đổi cấp bậc thành Công Nhân
+				me:AddMsg(""..name.." vừa nhìn qua đã ưng ý người này và nhiệt tình mời anh ta đến tham quan môn phái. Mộ Thần Tuyết không cưỡng lại được lời mời nhiệt tình của "..name..", cuối cùng đồng ý cùng anh ta đến tham quan môn phái (**nhà tù**).")
+				// Thêm tin nhắn: [NAME] vừa nhìn qua đã ưng ý người này và nhiệt tình mời... Mộ Thần Tuyết... cuối cùng đồng ý... tham quan môn phái (nhà tù).
+				]]></OKResult>
+			</li>
+			<li>
+				<Display>Rời Khách Trạm</Display>
+				<OKResult><![CDATA[	
+				me:AddMsg("[NAME] nghĩ đi nghĩ lại, việc cần làm đã xong, đã đến lúc rời đi.");
+				// Thêm tin nhắn: [NAME] nghĩ đi nghĩ lại, việc cần làm đã xong, đã đến lúc rời đi.
+				]]>
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+
+<Story Name="Secrets_KZ3"  Parent="BaseFillingStory">
+		<DisplayName>**Dị Tượng Kỳ Nhân**</DisplayName>
+		<Desc>**[NAME]** ngồi trên bàn uống trà, phát hiện xung quanh có vài nhân vật **không tầm thường**.</Desc>
+		<Selections>
+			<li>
+				<Display>Luân Hồi Giả Ngẫu Nhiên</Display> 
+				<OKResult><![CDATA[
+				local name = me.npcObj.Name
+				local npc = CS.XiaWorld.NpcRandomMechine.MakeReincarnateNpc(GameMain:GetMod("KeZhan"):GetID()); 
+				local npcname = npc.Name
+				CS.XiaWorld.NpcMgr.Instance:AddNpc(npc,CS.XiaWorld.World.Instance.map:RandomBronGrid(),Map,CS.XiaWorld.Fight.g_emFightCamp.Player);
+				npc:ChangeRank(CS.XiaWorld.g_emNpcRank.Worker); // Thay đổi cấp bậc thành Công Nhân
+				me:AddMsg(""..name.." vừa nhìn qua đã ưng ý người này và nhiệt tình mời anh ta đến tham quan môn phái. 【"..npcname.."】 không cưỡng lại được lời mời nhiệt tình của "..name..", cuối cùng đồng ý cùng anh ta đến tham quan môn phái (**nhà tù**).")
+				// Thêm tin nhắn: [NAME] vừa nhìn qua đã ưng ý người này và nhiệt tình mời... [Tên NPC]... cuối cùng đồng ý... tham quan môn phái (nhà tù).
+				]]></OKResult>
+			</li>
+			<li>
+				<Display>Rời Khách Trạm</Display>
+				<OKResult><![CDATA[
+				me:AddMsg("[NAME] nghĩ đi nghĩ lại, quyết định vẫn là không mạo hiểm, quay lưng bỏ đi.");
+				// Thêm tin nhắn: [NAME] nghĩ đi nghĩ lại, quyết định vẫn là không mạo hiểm, quay lưng bỏ đi.
+				]]>
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+
+
+<Story Name="Secrets_KZ4"  Parent="BaseFillingStory">
+		<DisplayName>**Dị Tượng Kỳ Nhân**</DisplayName>
+		<Desc>**[NAME]** ngồi trên bàn uống trà, phát hiện xung quanh có vài nhân vật **không tầm thường**.</Desc>
+		<Selections>
+			<li>
+				<Display>Luân Hồi Giả Mod</Display> 
+				<OKResult><![CDATA[
+					GameMain:GetMod("KeZhan"):Secrets_KZ_Choice()
+					// Gọi hàm lựa chọn Luân Hồi Giả của Mod
+				]]></OKResult>
+			</li>
+			<li>
+				<Display>Rời Khách Trạm</Display>
+				<OKResult><![CDATA[
+				me:AddMsg("[NAME] nghĩ đi nghĩ lại, quyết định vẫn là không mạo hiểm, quay lưng bỏ đi.");
+				// Thêm tin nhắn: [NAME] nghĩ đi nghĩ lại, quyết định vẫn là không mạo hiểm, quay lưng bỏ đi.
+				]]>
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+
+<Story Name="Secrets_KZ5"  Parent="BaseFillingStory">
+		<DisplayName>**Dị Tượng Kỳ Nhân**</DisplayName>
+		<Desc>**[NAME]** ngồi trên bàn uống trà, phát hiện xung quanh có vài nhân vật **không tầm thường**.</Desc>
+		<Selections>
+			<li>
+				<Display>Luân Hồi Giả Mod</Display> 
+				<OKResult><![CDATA[
+					GameMain:GetMod("KeZhan"):Secrets_KZ_Random()
+					// Gọi hàm ngẫu nhiên Luân Hồi Giả của Mod
+				]]></OKResult>
+			</li>
+			<li>
+				<Display>Rời Khách Trạm</Display>
+				<OKResult><![CDATA[
+				me:AddMsg("[NAME] nghĩ đi nghĩ lại, quyết định vẫn là không mạo hiểm, quay lưng bỏ đi.");
+				// Thêm tin nhắn: [NAME] nghĩ đi nghĩ lại, quyết định vẫn là không mạo hiểm, quay lưng bỏ đi.
+				]]>
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+
+
+<Story Name="Secrets_KZ6"  Parent="BaseFillingStory">
+		<DisplayName>**Hỏi Thăm Bí Văn**</DisplayName>
+		<Desc>**[NAME]** ngồi trên bàn uống trà, lắng nghe cẩn thận những chủ đề mà vài bàn tu sĩ xung quanh đang bàn tán.</Desc>
+		<Selections>
+			<li>
+				<Display>Hỏi Thăm Xung Quanh</Display> 
+				<OKResult><![CDATA[
+				world:SetRandomSeed()
+				local name = me.npcObj.Name
+				local SECRET = {53,76}
+				local rate = world:RandomInt(1,100)
+				if rate >= 90 and World.DayCount >= 300 then // Nếu tỷ lệ >= 90 và sau 300 ngày
+				GameEventMgr:TriggerEvent(97)
+				me:AddMsg(""..name.." trong lúc lắng nghe những chủ đề mà các tu sĩ xung quanh bàn tán đã hỏi thăm được một tin tức về Cổ Tu, nhận được Bí Văn mới.");
+				// Thêm tin nhắn: [NAME]... đã hỏi thăm được một tin tức về Cổ Tu, nhận được Bí Văn mới.
+				elseif rate >= 70 then // Nếu tỷ lệ >= 70
+				me:AddMsg(""..name.." trong lúc lắng nghe những chủ đề mà các tu sĩ xung quanh bàn tán đã hỏi thăm được rằng gần đây có sự việc mới xảy ra, nhận được Bí Văn mới.");
+				// Thêm tin nhắn: [NAME]... đã hỏi thăm được rằng gần đây có sự việc mới xảy ra, nhận được Bí Văn mới.
+				GameEventMgr:TriggerEvent(world:RandomInt(SECRET[1],SECRET[2]))	
+				else
+				me:AddMsg(""..name.." hỏi thăm một vòng, phát hiện gần đây không có sự việc mới nào xảy ra, liền quay đầu trở về.")
+				// Thêm tin nhắn: [NAME] hỏi thăm một vòng, phát hiện gần đây không có sự việc mới nào xảy ra, liền quay đầu trở về.
+				end
+				]]></OKResult>
+			</li>
+			<li>
+				<Display>Rời Khách Trạm</Display>
+				<OKResult><![CDATA[
+				me:AddMsg("[NAME] nghĩ đi nghĩ lại, quyết định vẫn là không mạo hiểm, quay lưng bỏ đi.");
+				// Thêm tin nhắn: [NAME] nghĩ đi nghĩ lại, quyết định vẫn là không mạo hiểm, quay lưng bỏ đi.
+				]]>
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+
+
+</List></Stories>

@@ -1,0 +1,71 @@
+<FeatureDefs><List>
+		<Feature Name="DuoTian" Type="Backstory">
+		<DisplayName>**Kẻ Trộm Thiên Cơ**</DisplayName>
+		<Desc>Kẻ trộm Thiên Cơ thường trộm lấy thiên cơ, do đó bị trời ghen ghét. Nhưng điều này lại khiến vận may của hắn thường xuyên rất tốt, thậm chí thường xuyên gặp được truyền thừa của tiên nhân.</Desc>
+		<ModifierDef>
+			<BaseFive>0,0,2,0,2</BaseFive> <Properties>
+                <li Name="GodPenaltyAddV" AddV="5"/> </Properties>
+		</ModifierDef>
+	</Feature>
+
+		<Feature Name="DuoTianCC" Type="Backstory">
+		<DisplayName>**Đoạt Thiên Truyền Thừa**</DisplayName>
+		<Desc>Hắn đã nhận được truyền thừa **Đoạt Thiên Đan Kinh** trong động phủ của Đoạt Mệnh Tiên Nhân. Từ đó hắn phải lựa chọn giữa hai con đường: **Cứu người cứu đời** hay **Sát nhân như rạ**, tất cả đều do vận mệnh sắp đặt. Và từ nay, hắn **không đội trời chung** với thiên cơ.</Desc>
+		<ModifierDef>
+			<BaseFive>1,1,1,1,1</BaseFive> <Properties>
+                <li Name="GodPenaltyAddV" AddV="10"/> </Properties>
+		</ModifierDef>
+	</Feature>
+
+		<Feature Name="FengHuang" Type="Backstory">
+		<DisplayName>**Truyền Thừa Phượng Hoàng**</DisplayName>
+		<Desc>**[IT]** (Người này) đã tìm lại được **Công Pháp Tu Luyện của tộc Phượng Hoàng** đã thất truyền. Trong tương lai, nàng nhất định trở thành **Đại Năng chân chính** trong giới tu tiên, nhưng con đường tu tiên nguy hiểm trùng trùng, người thành công rất ít, xin hãy bảo vệ nàng thật tốt.</Desc>
+		<ModifierDef>
+			<BaseFive>1,1,1,1,1</BaseFive> <Skills>
+				<li Name="Qi" Level="10"/> <li Name="DanQi" Level="-10"/> <li Name="Fight" Level="5"/> <li Name="Manual" Level="-8"/> <li Name="Medicine" Level="-5"/> <li Name="DouFa" Level="10"/> </Skills>
+			<Properties>
+                <li Name="DeepPracticeSpeedSpecialCoefficient" AddP="2"/> <li Name="IntelligenceSkillEXPConstant" AddP="0.5"/> <li Name="MindStateBaseValue" AddV="-10"/> <li Name="NpcFight_BaseHitChance" AddV="0.4"/> <li Name="NpcFight_BaseDodgeChance" AddV="0.2"/> </Properties>
+		</ModifierDef>
+	</Feature>
+
+		<Feature Name="WuGen" Type="Backstory">
+		<DisplayName>**Kẻ Không Có Căn Đạo**</DisplayName>
+		<Desc>Người này hoàn toàn không có một chút căn đạo nào trong cơ thể. Điều này khiến **[IT]** tu luyện bất kỳ công pháp nào cũng **cực kỳ chậm chạp**. Nhưng thượng thiên cũng thường vì thế mà **bỏ qua hành động của hắn** (Không bị trời phạt).</Desc>
+		<ModifierDef>
+			<BaseFive>-1,-1,-1,-1,-1</BaseFive> <Properties>
+                <li Name="DeepPracticeSpeedSpecialCoefficient" AddP="-0.5"/> <li Name="GodPenaltyAddV" AddV="-20"/> </Properties>
+		</ModifierDef>
+	</Feature>
+
+		<Feature Name="HongMeng" Type="Backstory">
+		<DisplayName>**Truyền Thừa Hồng Mông**</DisplayName>
+		<Desc>**[IT]** (Người này) đã nhận được truyền thừa **Vận Mệnh Hồng Mông** của Trời Đất, trên vai gánh vác sứ mệnh to lớn. Mặc dù **Thái Cổ Hồng Mông Quyết** có uy lực rất mạnh, nhưng **tài nguyên tu luyện** thường **gấp mấy chục lần** người khác. Con đường tu tiên của **[IT]** còn xa vời, **xin hãy nỗ lực bồi dưỡng**.</Desc>
+		<ModifierDef>
+			<BaseFive>2,2,2,2,2</BaseFive> <Properties>
+                <li Name="DeepPracticeSpeedSpecialCoefficient" AddP="3"/> <li Name="MindStateBaseValue" AddV="30"/> <li Name="GodPenaltyAddV" AddV="-20"/> </Properties>
+		</ModifierDef>
+	</Feature>
+
+		<Feature Name="LianQi" Type="Backstory">
+		<DisplayName>**Luyện Khí Sư**</DisplayName>
+		<Desc>Luyện Khí Sư có một sự theo đuổi cuồng nhiệt đối với Luyện Khí. Miễn là có thể nâng cao trình độ Luyện Khí, họ **sẵn sàng đánh đổi mọi thứ**.</Desc>
+		<ModifierDef>
+			<BaseFive>0,0,0,0,0</BaseFive> <Skills>
+				<li Name="DanQi" Level="3"/> <li Name="Fight" Level="-5"/> <li Name="Manual" Level="-8"/> <li Name="Medicine" Level="-5"/> <li Name="DouFa" Level="-10"/> </Skills>
+			<Properties>
+                <li Name="FabaoMake_SpeedAddV" AddV="0.05"/> <li Name="FabaoMake_SuccessRateAddV" AddV="0.03"/> </Properties>
+		</ModifierDef>
+		</Feature>
+
+		<Feature Name="TianJian" Type="Backstory">
+		<DisplayName>**Thiên Giám Truyền Thừa**</DisplayName>
+		<Desc>**[IT]** (Người này) đã nhận được truyền thừa **Hỗn Nguyên Bách Luyện Thiên Giám** của Bách Luyện Điện. Trong tương lai, hắn nhất định sẽ trở thành người đạt đến **cấp độ Tông Sư** trong Luyện Khí, thậm chí là **Đệ Nhất Luyện Khí Giả** của giới tu tiên.</Desc>
+		<ModifierDef>
+			<BaseFive>1,0,0,0,0</BaseFive> <Skills>
+				<li Name="Qi" Level="3"/> <li Name="DanQi" Level="5"/> </Skills>
+			<Properties>
+                <li Name="FabaoMake_SpeedAddV" AddV="0.05"/> <li Name="FabaoMake_SuccessRateAddV" AddV="0.03"/> <li Name="FabaoMake_QualityAddV" AddV="0.01"/> <li Name="FabaoMake_LingInheritRateAddV" AddV="0.03"/> <li Name="FabaoMake_TwelveRateChance" AddV="-0.025"/> <li Name="MindStateBaseValue" AddV="10"/> </Properties>
+		</ModifierDef>
+	</Feature>
+
+</List></FeatureDefs>

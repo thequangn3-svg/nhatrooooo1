@@ -1,0 +1,8 @@
+<Places><List>
+	<Place Name="Place_KeZhan" Parent="Place_Level3Base">
+		<Location X="1360" Y="820"/>
+		<Icon>Spr\Object\kezhan.png</Icon>
+		<DisplayName>**Đồng Phúc Khách Trạm**</DisplayName>
+		<Desc>**Đồng Phúc Khách Trạm** khai trương rồi. Đây là nơi tụ họp của đủ loại tu hành giả trong giới tu tiên. Có lẽ bạn sẽ gặp được vài nhân vật kỳ lạ ở đây chăng?</Desc>
+	</Place>
+</List></Places>
